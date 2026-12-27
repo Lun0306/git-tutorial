@@ -423,16 +423,6 @@
       text-decoration: none;
     }
 
-    .btn.ghost {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-
-    .btn.ghost:hover {
-      background: var(--accent-soft);
-    }
-
     /* Key Results Strip */
     .kpi-grid {
       display: grid;
@@ -588,7 +578,7 @@
       <div class="hero-stats">
         <div class="mini-stat"><span>學校系級</span><b>輔仁大學 統計資訊學系</b></div>
         <div class="mini-stat"><span>核心工具</span><b>Python、R、SQL、Colab</b></div>
-        <div class="mini-stat"><span>作品領域</span><b>醫療分類、時間序列預測</b></div>
+        <div class="mini-stat"><span>作品領域</span><b>醫療分類、時間序列、集成與決策樹</b></div>
         <div class="mini-stat"><span>GitHub</span><b><a href="https://github.com/Lun0306" target="_blank" rel="noopener">github.com/Lun0306</a></b></div>
       </div>
     </div>
@@ -629,6 +619,7 @@
           <p class="skl">統計與機器學習</p>
           <ul class="pills">
             <li>決策樹 / 隨機森林</li>
+            <li>集成學習 / Voting</li>
             <li>SVM / KNN</li>
             <li>關聯規則</li>
             <li>K-means</li>
@@ -686,6 +677,30 @@
 
       <article class="card">
         <div class="tags">
+          <span class="tag">機器學習</span>
+          <span class="tag warm">11-22</span>
+        </div>
+        <h3>集成學習專案</h3>
+        <p>整合多模型與集成學習方法的實作專案，用於比較單一模型與組合策略在預測與分類上的表現。</p>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/11-22" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags">
+          <span class="tag">機器學習</span>
+          <span class="tag warm">1012</span>
+        </div>
+        <h3>決策樹專案</h3>
+        <p>記錄決策樹建模、分割規則與結果判讀的專案內容，適合作為非線性分類與可解釋性分析的對照。</p>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/1012" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags">
           <span class="tag">Python</span>
           <span class="tag warm">W12</span>
         </div>
@@ -724,7 +739,7 @@
     </div>
 
     <div class="note-banner">
-      <strong>備註：</strong>若你之後在各 Repo 裡匯出圖表（例如 <code>w12_fig1_cgm.png</code>、<code>w15_fig4_compare.png</code>），再告訴我圖片檔名或網址，我就能直接幫你嵌進對應的卡片裡。
+      <strong>備註：</strong>已補上「集成學習（<code>11-22</code>）」與「決策樹（<code>1012</code>）」兩張專案卡片；若之後各 Repo 有匯出圖表，再告訴我檔名或網址就能直接嵌入。
     </div>
   </section>
 
@@ -786,33 +801,3 @@
 </div>
 
 <footer>
-  <div class="wrap">
-    <span>阮聖倫・輔仁大學 統計資訊學系</span>
-    <span><a href="https://github.com/Lun0306" target="_blank" rel="noopener">github.com/Lun0306</a></span>
-  </div>
-</footer>
-
-<script>
-  (function () {
-    var links = [].slice.call(document.querySelectorAll('nav a.l'));
-    function onScroll() {
-      var atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      var current = null;
-      links.forEach(function (link) {
-        var target = document.querySelector(link.getAttribute('href'));
-        if (target && target.getBoundingClientRect().top < innerHeight * 0.4) {
-          current = link;
-        }
-      });
-      if (atBottom && links.length) current = links[links.length - 1];
-      links.forEach(function (link) {
-        link.classList.toggle('now', link === current);
-      });
-    }
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
-
-</body>
-</html>
