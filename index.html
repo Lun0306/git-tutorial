@@ -1,233 +1,818 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>阮聖倫 | 作品集與專案整理</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阮聖倫｜資料分析與機器學習作品集</title>
+  <meta name="description" content="輔仁大學統計資訊學系阮聖倫的個人簡歷、課程作業與資料分析作品集">
   <style>
     :root {
       --bg: #fdf8f2;
       --surface: #fffdf9;
-      --ink: #3b2f28;
-      --muted: #756358;
+      --ink: #352a24;
+      --sub: #6f5d52;
+      --faint: #968376;
+      --line: #eadcc9;
       --accent: #d97742;
-      --accent-soft: #f6e4d6;
-      --border: #ead9c8;
-      --tag-bg: #f3ece4;
+      --accent-soft: #f8e5d7;
+      --sage: #4a7c66;
+      --sage-soft: #e6f0eb;
+      --shadow: 0 2px 6px rgba(95, 70, 52, 0.05), 0 10px 26px rgba(95, 70, 52, 0.06);
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      background: linear-gradient(180deg, #fdf6ee 0%, var(--bg) 100%);
+      font: 17px/1.75 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
       color: var(--ink);
-      line-height: 1.7;
+      background:
+        radial-gradient(circle at 12% 8%, #faece0 0%, transparent 38%),
+        radial-gradient(circle at 90% 12%, #e8f1eb 0%, transparent 34%),
+        var(--bg);
     }
 
-    .container {
-      max-width: 920px;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 48px 20px 72px;
+      padding: 0 24px;
     }
 
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 8px 24px rgba(117, 99, 88, 0.06);
-      margin-bottom: 28px;
+    /* Sticky Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(253, 248, 242, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
+    nav .wrap {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav .brand {
+      margin-right: auto;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav .brand span { color: var(--accent); }
+
+    nav a.l {
+      color: var(--sub);
+      font-size: 16px;
+      padding: 6px 2px;
+      border-bottom: 3px solid transparent;
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    nav a.l:hover { color: var(--accent); }
+    nav a.l.now {
       color: var(--accent);
-      font-weight: 600;
-      font-size: 0.875rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    /* Hero Header */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin: 0 0 8px;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
+      font-size: 48px;
+      line-height: 1.15;
+      margin: 0 0 10px;
       letter-spacing: 0.02em;
     }
 
-    .subtitle {
+    .role {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 0 0 14px;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: var(--sub);
+      font-size: 18px;
+      max-width: 600px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin: 0;
-      color: var(--muted);
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .hero-stats {
+      background: linear-gradient(155deg, #fff5ec 0%, #f1f7f3 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .mini-stat:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .mini-stat span { color: var(--sub); font-size: 15px; }
+    .mini-stat b { color: var(--ink); font-size: 17px; }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-head {
+      margin-bottom: 26px;
     }
 
     h2 {
-      font-size: 1.25rem;
-      margin: 28px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--accent-soft);
+      font-size: 30px;
+      line-height: 1.3;
+      margin: 0 0 6px;
     }
 
-    .grid {
+    .lead {
+      margin: 0;
+      color: var(--sub);
+      font-size: 17px;
+    }
+
+    /* Resume Layout */
+    .cv-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .box h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box h3::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .box.sage h3::before { background: var(--sage); }
+
+    .kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px 16px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .kv dt { color: var(--faint); }
+    .kv dd { margin: 0; color: var(--ink); }
+
+    .skl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--faint);
+      margin: 14px 0 6px;
+    }
+
+    .skl:first-of-type { margin-top: 0; }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pills li {
+      background: var(--accent-soft);
+      color: #a95123;
+      border-radius: 8px;
+      padding: 2px 11px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .pills.sage li {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .tl {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tl li {
+      position: relative;
+      padding: 0 0 18px 22px;
+      border-left: 2px solid var(--line);
+      margin-left: 6px;
+    }
+
+    .tl li:last-child { padding-bottom: 0; }
+
+    .tl li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--accent);
+    }
+
+    .tl b { font-size: 18px; display: block; }
+    .tl span { font-size: 14px; color: var(--sub); display: block; margin-bottom: 4px; }
+    .tl p { margin: 0; color: var(--sub); font-size: 16px; }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(217, 119, 66, 0.12);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .tag.warm {
+      background: var(--accent-soft);
+      color: #b45626;
+    }
+
+    .tag.gray {
+      background: #f2ebe3;
+      color: var(--sub);
+      font-weight: 600;
     }
 
     .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--ink);
     }
 
     .card p {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: var(--sub);
+      font-size: 16px;
     }
 
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--ink);
-      font-size: 0.8rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    a.btn {
+    .metric-pill {
       display: inline-block;
-      text-decoration: none;
+      background: #fbf2ea;
+      border: 1px solid #f0d7c3;
+      color: #a95123;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 6px 12px;
+      align-self: flex-start;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
       background: var(--accent);
       color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 9px 18px;
       border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s;
     }
 
-    a.btn.secondary {
-      background: var(--accent-soft);
+    .btn:hover {
+      background: #c26230;
+      text-decoration: none;
+    }
+
+    .btn.ghost {
+      background: transparent;
       color: var(--accent);
+      border: 1px solid var(--accent);
     }
 
-    .note {
-      margin-top: 24px;
+    .btn.ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Key Results Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
       background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    code {
-      background: var(--tag-bg);
+    .kpi b {
+      display: block;
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .kpi span {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .note-banner {
+      background: var(--surface);
+      border: 1px dashed #d8c2ac;
+      border-radius: 16px;
+      padding: 18px 22px;
+      color: var(--sub);
+      font-size: 15px;
+      margin-top: 20px;
+    }
+
+    .note-banner code {
+      background: #f3eae0;
+      color: var(--ink);
       padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.88em;
+      font-size: 0.9em;
+    }
+
+    /* Takeaways */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: item;
+    }
+
+    .learn-grid li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px 22px 72px;
+      box-shadow: var(--shadow);
+      position: relative;
+      counter-increment: item;
+    }
+
+    .learn-grid li::before {
+      content: counter(item);
+      position: absolute;
+      left: 22px;
+      top: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .learn-grid b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      padding: 28px 0 56px;
+      color: var(--sub);
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card,
+      .cv-grid,
+      .works-grid,
+      .learn-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-card { padding: 28px 24px; }
+      h1 { font-size: 36px; }
+      nav .brand { display: none; }
+      nav .wrap { justify-content: space-between; gap: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">Portfolio &amp; Coursework</span>
-      <h1>阮聖倫</h1>
-      <p class="subtitle">輔仁大學統計資訊學系｜暖色清新風專案與作業整理（含最新補充的乳癌分析 repo）</p>
-    </header>
 
-    <section>
-      <h2>GitHub 專案與作業連結</h2>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>乳癌分析專案（1102）</h3>
-            <p>你後續補充確認的乳癌分析專案 Repository，可於此放置分析腳本、模型說明與結果摘要。</p>
-            <div class="meta">
-              <span class="tag">專案</span>
-              <span class="tag">乳癌分析</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Lun0306/1102" target="_blank" rel="noopener noreferrer">前往 Repo</a>
-          </div>
-        </article>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">阮聖倫<span>.</span></a>
+    <a class="l" href="#about">關於與簡歷</a>
+    <a class="l" href="#works">GitHub 作品集</a>
+    <a class="l" href="#highlights">模型數據亮點</a>
+    <a class="l" href="#learn">學習心得</a>
+  </div>
+</nav>
 
-        <article class="card">
-          <div>
-            <h3>W12 作業（RNN / CGM 預測）</h3>
-            <p>對應血糖序列與遞迴神經網路練習；附件內已有實際輸出的圖表可搭配使用。</p>
-            <div class="meta">
-              <span class="tag">W12</span>
-              <span class="tag">outputs/w12_fig1_cgm.png</span>
-              <span class="tag">outputs/w12_fig2_learning_curve.png</span>
-              <span class="tag">outputs/w12_fig3_forecast.png</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Lun0306/w12-homework" target="_blank" rel="noopener noreferrer">前往 Repo</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>W14 作業</h3>
-            <p>課程作業連結；目前附件與對話中尚無 W14 圖檔或檔案紀錄。</p>
-            <div class="meta">
-              <span class="tag">W14</span>
-              <span class="tag">待補圖檔</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Lun0306/w14homework" target="_blank" rel="noopener noreferrer">前往 Repo</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>W15 作業（SARIMA vs. RNN）</h3>
-            <p>傳統時間序列與遞迴神經網路比較練習；需先在 Colab 執行並匯出圖檔後再放入 repo。</p>
-            <div class="meta">
-              <span class="tag">W15</span>
-              <span class="tag">w15_fig1~4</span>
-              <span class="tag">final_fig1~2</span>
-            </div>
-          </div>
-          <div class="actions">
-            <a class="btn" href="https://github.com/Lun0306/w15-homework" target="_blank" rel="noopener noreferrer">前往 Repo</a>
-          </div>
-        </article>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-card">
+      <div>
+        <p class="eyebrow">PORTFOLIO · DATA SCIENCE &amp; ML</p>
+        <h1>阮聖倫</h1>
+        <p class="role">輔仁大學 統計資訊學系 四年級</p>
+        <p class="intro">專注於統計分析、機器學習與時間序列建模，習慣從資料前處理、基準模型比較到誤差指標驗證，把程式碼與模型結果整理成清楚易懂的專案。</p>
+        <ul class="chips">
+          <li>Python</li>
+          <li>R / R Markdown</li>
+          <li>MS SQL Server</li>
+          <li>機器學習</li>
+          <li>時間序列 / RNN</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
       </div>
-    </section>
-
-    <div class="note">
-      <strong>補充說明：</strong><code>https://github.com/Lun0306/1102</code> 已納入本頁卡片；若要放進乳癌專案的準確率、AUC 或模型摘要，直接補一段文字即可。
+      <div class="hero-stats">
+        <div class="mini-stat"><span>學校系級</span><b>輔仁大學 統計資訊學系</b></div>
+        <div class="mini-stat"><span>核心工具</span><b>Python、R、SQL、Colab</b></div>
+        <div class="mini-stat"><span>作品領域</span><b>醫療分類、時間序列預測</b></div>
+        <div class="mini-stat"><span>GitHub</span><b><a href="https://github.com/Lun0306" target="_blank" rel="noopener">github.com/Lun0306</a></b></div>
+      </div>
     </div>
   </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 01 About & Resume -->
+  <section id="about">
+    <div class="sec-head">
+      <p class="eyebrow">01 · ABOUT &amp; RESUME</p>
+      <h2>關於我與簡歷</h2>
+      <p class="lead">結合統計理論與程式實作，累積資料分析、資料庫設計與深度學習作業經驗。</p>
+    </div>
+
+    <div class="cv-grid">
+      <div class="stack">
+        <div class="box">
+          <h3>基本資料</h3>
+          <dl class="kv">
+            <dt>姓名</dt><dd>阮聖倫</dd>
+            <dt>學校</dt><dd>輔仁大學 統計資訊學系（112 學年度）</dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/Lun0306" target="_blank" rel="noopener">Lun0306</a></dd>
+          </dl>
+        </div>
+
+        <div class="box sage">
+          <h3>技能工具</h3>
+          <p class="skl">程式語言與環境</p>
+          <ul class="pills sage">
+            <li>Python 3.11</li>
+            <li>R / R Markdown</li>
+            <li>MS SQL Server</li>
+            <li>Google Colab</li>
+            <li>Git / GitHub</li>
+          </ul>
+          <p class="skl">統計與機器學習</p>
+          <ul class="pills">
+            <li>決策樹 / 隨機森林</li>
+            <li>SVM / KNN</li>
+            <li>關聯規則</li>
+            <li>K-means</li>
+            <li>時間序列預測</li>
+            <li>RNN / LSTM / GRU</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="box">
+          <h3>經歷與專題</h3>
+          <ul class="tl">
+            <li>
+              <b>全民健康保險研究資料庫分析</b>
+              <span>大學部團隊協作 · Python 回溯性世代研究</span>
+              <p>分析 ADHD 共病（如對立性反抗疾患 ODD 與早年過敏性疾病）之關聯性與統計特徵。</p>
+            </li>
+            <li>
+              <b>GymDB 關聯式資料庫設計與串接</b>
+              <span>MS SQL Server / SSMS · Python ODBC</span>
+              <p>完成資料庫綱要設計、查詢實作，並透過 Python ODBC 進行資料讀取與整合。</p>
+            </li>
+            <li>
+              <b>上櫃股票自營商買賣超資料探勘</b>
+              <span>Python · 分類與分群比較</span>
+              <p>運用決策樹、SVM、KNN、隨機森林、Voting、關聯規則與 K-means 進行綜合分析。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 GitHub Works -->
+  <section id="works">
+    <div class="sec-head">
+      <p class="eyebrow">02 · GITHUB REPOSITORIES</p>
+      <h2>課程作業與專案</h2>
+      <p class="lead">點擊卡片按鈕可直接前往我個人的 GitHub Repository 查看完整程式碼與檔案。</p>
+    </div>
+
+    <div class="works-grid">
+      <article class="card">
+        <div class="tags">
+          <span class="tag warm">分類分析</span>
+          <span class="tag gray">1102</span>
+        </div>
+        <h3>乳癌分析專案</h3>
+        <p>整理乳癌資料分類分析相關程式碼與專案內容，聚焦於模型訓練、評估與分類結果整理。</p>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/1102" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag warm">W12</span>
+        </div>
+        <h3>RNN：血糖（CGM）時間序列預測</h3>
+        <p>比較 Naive、SimpleRNN、LSTM 與 GRU 在 30 分鐘與 60 分鐘前預測的 RMSE 表現，並進一步加入多變量特徵測試。</p>
+        <span class="metric-pill">多變量 LSTM RMSE：9.84 mg/dL</span>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/w12-homework" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags">
+          <span class="tag">作業</span>
+          <span class="tag gray">W14</span>
+        </div>
+        <h3>W14 課程作業</h3>
+        <p>存放第十四週課程作業程式碼與相關分析檔案。</p>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/w14homework" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag warm">W15</span>
+        </div>
+        <h3>時間序列：傳統模型 vs. 遞迴神經網路</h3>
+        <p>針對 Mauna Loa 月平均 CO₂ 資料進行 STL 拆解、SARIMA 60 個月預測，並與遞迴神經網路於相同測試期進行比較。</p>
+        <span class="metric-pill">內含 w15_fig1～4 與 final_fig1～2 產圖程式</span>
+        <div class="card-foot">
+          <a class="btn" href="https://github.com/Lun0306/w15-homework" target="_blank" rel="noopener">前往 GitHub Repo</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="note-banner">
+      <strong>備註：</strong>若你之後在各 Repo 裡匯出圖表（例如 <code>w12_fig1_cgm.png</code>、<code>w15_fig4_compare.png</code>），再告訴我圖片檔名或網址，我就能直接幫你嵌進對應的卡片裡。
+    </div>
+  </section>
+
+  <!-- 03 Highlights -->
+  <section id="highlights">
+    <div class="sec-head">
+      <p class="eyebrow">03 · HIGHLIGHTS</p>
+      <h2>W12 CGM 預測模型數據亮點</h2>
+      <p class="lead">摘錄自 W12 RNN 血糖預測作業的測試集 RMSE（單位：mg/dL）。</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <b>13.98</b>
+        <span>30 分鐘 Naive 基準 RMSE</span>
+      </div>
+      <div class="kpi">
+        <b>11.47</b>
+        <span>30 分鐘 GRU 模型 RMSE</span>
+      </div>
+      <div class="kpi">
+        <b>19.90</b>
+        <span>60 分鐘 LSTM（vs. Naive 22.78）</span>
+      </div>
+      <div class="kpi">
+        <b>9.84</b>
+        <span>多變量 LSTM 測試 RMSE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Takeaways -->
+  <section id="learn">
+    <div class="sec-head">
+      <p class="eyebrow">04 · TAKEAWAYS</p>
+      <h2>專案與學習心得</h2>
+    </div>
+
+    <ul class="learn-grid">
+      <li>
+        <b>先建基準模型，再看進階模型</b>
+        時間序列預測中，把 Naive 與 SARIMA 當基準，才能客觀衡量 LSTM／GRU 是否真的帶來改善。
+      </li>
+      <li>
+        <b>特徵工程往往比換模型更關鍵</b>
+        在血糖預測任務中，將單變量擴充為多變量輸入後，LSTM 的測試 RMSE 進一步降到 9.84 mg/dL。
+      </li>
+      <li>
+        <b>視窗長度會影響預測穩定度</b>
+        實測 lookback 12、24 與 36 時，RMSE 呈現 11.24、12.40 與 13.69 的變化，需要依資料特性挑選。
+      </li>
+      <li>
+        <b>用 GitHub 整理與呈現作品</b>
+        將每次作業與專題分開管理，搭配清楚的命名與網頁入口，方便自己複習也方便他人檢視。
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>阮聖倫・輔仁大學 統計資訊學系</span>
+    <span><a href="https://github.com/Lun0306" target="_blank" rel="noopener">github.com/Lun0306</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('nav a.l'));
+    function onScroll() {
+      var atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      var current = null;
+      links.forEach(function (link) {
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target && target.getBoundingClientRect().top < innerHeight * 0.4) {
+          current = link;
+        }
+      });
+      if (atBottom && links.length) current = links[links.length - 1];
+      links.forEach(function (link) {
+        link.classList.toggle('now', link === current);
+      });
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
 </body>
 </html>
